@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Pulse</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="dashboard__header">
+    <h1>Project Pulse</h1>
+    <p class="dashboard__tagline">Status, owners, and recent activity for every active project.</p>
+  </header>
+
+  <main class="dashboard">
+    <p class="dashboard__status" role="status" aria-live="polite">Loading projects…</p>
+    <ul class="project-grid" aria-label="Projects"></ul>
+  </main>
+
+  <script>
+    (function () {
+      var statusEl = document.querySelector('.dashboard__status');
+      var gridEl = document.querySelector('.project-grid');
+
+      function slugify(value) {
+        return String(value == null ? '' : value).trim().toLowerCase().replace(/\s+/g, '-');
+      }
+
+      function textOrDefault(value, fallback) {
+        var text = value == null ? '' : String(value).trim();
+        return text === '' ? fallback : text;
+      }
+
+      function modifier(prefix, value, knownSlugs) {
+        var slug = slugify(value);
+        return prefix + (knownSlugs.indexOf(slug) !== -1 ? slug : 'unknown');
+      }
+
+      function createText(tag, className, text) {
+        var el = document.createElement(tag);
+        el.className = className;
+        el.textContent = text;
+        return el;
+      }
+
+      function createCard(project) {
+        var item = document.createElement('li');
+        var statusText = textOrDefault(project.status, 'Unknown');
+        var priorityText = textOrDefault(project.priority, 'Unknown');
+
+        var card = document.createElement('article');
+        card.className = 'project-card ' +
+          modifier('priority--', project.priority, ['high', 'medium', 'low']);
+
+        card.appendChild(createText('h2', 'project-card__name', textOrDefault(project.name, 'Untitled project')));
+        card.appendChild(createText('p', 'project-card__owner', 'Owner: ' + textOrDefault(project.owner, 'Unassigned')));
+
+        var badges = document.createElement('div');
+        badges.className = 'project-card__badges';
+        badges.appendChild(createText('span',
+          'status-badge ' + modifier('status--', project.status, ['on-track', 'at-risk', 'blocked', 'complete']),
+          statusText));
+        badges.appendChild(createText('span',
+          'priority-badge ' + modifier('priority-badge--', project.priority, ['high', 'medium', 'low']),
+          'Priority: ' + priorityText));
+        card.appendChild(badges);
+
+        card.appendChild(createText('p', 'project-card__activity',
+          textOrDefault(project.recentActivity, 'No recent activity reported.')));
+
+        var summary = textOrDefault(project.summary, '');
+        if (summary !== '') {
+          card.appendChild(createText('p', 'project-card__summary', summary));
+        }
+
+        item.appendChild(card);
+        return item;
+      }
+
+      function showStatus(message, isError) {
+        statusEl.textContent = message;
+        statusEl.hidden = message === '';
+        statusEl.classList.toggle('dashboard__status--error', Boolean(isError));
+      }
+
+      function render(projects) {
+        gridEl.textContent = '';
+        if (projects.length === 0) {
+          showStatus('No projects to show yet.', false);
+          return;
+        }
+        projects.forEach(function (project) {
+          gridEl.appendChild(createCard(project || {}));
+        });
+        showStatus('', false);
+      }
+
+      fetch('project-data.json')
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Request for project-data.json failed with status ' + response.status + '.');
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.projects)) {
+            throw new Error('project-data.json must contain a top-level "projects" array.');
+          }
+          render(data.projects);
+        })
+        .catch(function (error) {
+          showStatus('Could not load projects. ' + error.message +
+            ' If you opened this file directly, run the "Run Project Pulse Dashboard" launch configuration instead.', true);
+        });
+    })();
+  </script>
+</body>
+</html>

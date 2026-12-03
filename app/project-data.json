@@ -1,0 +1,52 @@
+{
+  "projects": [
+    {
+      "name": "Atlas API Gateway",
+      "owner": "Priya Nair",
+      "status": "On track",
+      "recentActivity": "Merged rate-limiting middleware and updated the load test results.",
+      "priority": "High",
+      "summary": "Central entry point for all internal services; rollout to staging is next."
+    },
+    {
+      "name": "Docs Revamp",
+      "owner": "Marcus Lee",
+      "status": "At risk",
+      "recentActivity": "Two reviewers are out this week, so the getting-started rewrite is waiting on feedback.",
+      "priority": "Medium",
+      "summary": "Rewriting contributor docs with clearer setup steps and examples."
+    },
+    {
+      "name": "Mobile Onboarding Flow",
+      "owner": "Sofia Alvarez",
+      "status": "Blocked",
+      "recentActivity": "Waiting on legal approval for the new consent screen copy.",
+      "priority": "High",
+      "summary": "Shortens first-run setup for new mobile users from five steps to three."
+    },
+    {
+      "name": "Release Notes Automation",
+      "owner": "Jamal Carter",
+      "status": "Complete",
+      "recentActivity": "Shipped the changelog generator and archived the old manual process.",
+      "priority": "Low",
+      "summary": "Builds release notes from merged pull request labels."
+    },
+    {
+      "name": "Accessibility Audit",
+      "owner": "Mona Octocat",
+      "status": "On track",
+      "recentActivity": "Fixed colour contrast issues on the settings pages.",
+      "priority": "Medium",
+      "summary": "Reviewing every user-facing page against WCAG 2.1 AA."
+    },
+    {
+      "name": "Community Newsletter",
+      "owner": "Elena Petrova",
+      "status": "At risk",
+      "recentActivity": "Draft is half finished and two contributor stories are still missing.",
+      "priority": "Low",
+      "summary": "Monthly roundup of contributor highlights and upcoming events."
+    }
+  ]
+}

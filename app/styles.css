@@ -1,0 +1,472 @@
+/* Project Pulse dashboard styles
+   Contrast: all text/background pairs below are >= 4.5:1. */
+
+:root {
+  --bg: #f1f4f9;
+  --surface: #ffffff;
+  --ink: #1b2433;          /* 15:1 on surface */
+  --ink-muted: #475066;    /* 7.6:1 on surface */
+  --line: #d5dbe7;
+  --brand: #12284c;        /* header; white text 14:1 */
+  --brand-accent: #7cc4ff; /* on brand 8:1 */
+  --focus: #0b57d0;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(18, 40, 76, 0.08), 0 6px 18px rgba(18, 40, 76, 0.08);
+  --shadow-hover: 0 2px 4px rgba(18, 40, 76, 0.12), 0 12px 28px rgba(18, 40, 76, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Branded header (works as body > header or inside .dashboard) ---------- */
+
+body > header,
+.dashboard__header {
+  background: linear-gradient(135deg, #12284c 0%, #1d3f7a 100%);
+  color: #ffffff;
+  padding: 1.5rem 1rem;
+  border-bottom: 4px solid var(--brand-accent);
+}
+
+.dashboard .dashboard__header {
+  margin: 0 0 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-bottom-width: 4px;
+}
+
+body > header h1,
+.dashboard__header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+body > header h1::before,
+.dashboard__header h1::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  box-shadow: 0 0 0 0.2em rgba(124, 196, 255, 0.35);
+  vertical-align: baseline;
+}
+
+body > header p,
+.dashboard__header p {
+  margin: 0.35rem 0 0;
+  color: #dbe7fa; /* 10:1 on brand */
+  max-width: 60ch;
+}
+
+body > header > *,
+.dashboard__header > * {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Dashboard container ---------- */
+
+.dashboard {
+  display: block;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .dashboard {
+    padding: 1.5rem;
+  }
+  body > header,
+  .dashboard__header {
+    padding: 2rem 1.5rem;
+  }
+  .dashboard .dashboard__header {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* ---------- Status / loading / empty / error message ---------- */
+
+.dashboard__status {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--focus);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-weight: 500;
+}
+
+.dashboard__status:empty {
+  display: none;
+}
+
+.dashboard__status[data-state="error"],
+.dashboard__status.is-error,
+.dashboard__status--error {
+  background: #fdecec;
+  color: #7a1212; /* 8:1 on #fdecec */
+  border-color: #e9b4b4;
+  border-left-color: #b3261e;
+}
+
+.dashboard__status[data-state="error"]::before,
+.dashboard__status.is-error::before,
+.dashboard__status--error::before {
+  content: "Error: ";
+  font-weight: 700;
+}
+
+/* ---------- Optional summary strip ---------- */
+
+.dashboard__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard__summary > * {
+  flex: 1 1 8rem;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.dashboard__summary strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* ---------- Responsive card grid ---------- */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* phones: single column */
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .project-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* ---------- Project card ---------- */
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.1rem 1.1rem 1.1rem 1.25rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 6px solid #6b7488;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.project-card:focus-within,
+.project-card:focus-visible {
+  box-shadow: var(--shadow-hover);
+}
+
+/* Priority treatment: border WIDTH + STYLE + colour, reinforced by the labelled chip.
+   Shape/weight differences mean rank is readable without colour. */
+.project-card.priority--high {
+  border-left: 10px solid #b3261e;
+  background: linear-gradient(90deg, #fff5f4 0%, var(--surface) 40%);
+}
+
+.project-card.priority--medium {
+  border-left: 6px solid #a35a00;
+}
+
+.project-card.priority--low {
+  border-left: 4px dashed #2f6b3c;
+}
+
+.project-card.priority--unknown {
+  border-left: 4px dotted #6b7488;
+}
+
+.project-card__name {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.project-card__owner {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.project-card__activity {
+  margin: 0.25rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.project-card__summary {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+/* Badge row: wrapping flex row so status + priority sit side by side */
+.project-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.15rem 0;
+  min-width: 0;
+}
+
+.project-card__badges .status-badge,
+.project-card__badges .priority-badge {
+  margin: 0;
+  align-self: center;
+}
+
+/* Grid items are <li> wrappers: let cards fill the cell height */
+.project-grid > li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.project-grid > li > .project-card {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Header tagline on navy: #dbe7fa on #12284c ≈ 10:1 */
+.dashboard__tagline {
+  margin: 0.35rem 0 0;
+  color: #dbe7fa;
+  font-size: 1rem;
+  max-width: 60ch;
+}
+
+body > header > .dashboard__tagline,
+.dashboard__header > .dashboard__tagline {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Badges (shared) ---------- */
+
+.status-badge,
+.priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0 0.4rem 0 0;
+  padding: 0.2rem 0.7rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Glyph prefix = non-colour cue (decorative; the text label is the accessible name) */
+.status-badge::before,
+.priority-badge::before {
+  flex: none;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Status: colour + glyph + text. Pairs all >= 4.5:1. */
+.status--on-track {
+  background: #e3f4e7;
+  color: #14532d; /* 8:1 */
+}
+.status--on-track::before {
+  content: "\2713"; /* check */
+}
+
+.status--at-risk {
+  background: #fff1d6;
+  color: #7a4300; /* 6.9:1 */
+}
+.status--at-risk::before {
+  content: "\26A0"; /* warning */
+}
+
+.status--blocked {
+  background: #fde4e2;
+  color: #8c1d18; /* 7.2:1 */
+}
+.status--blocked::before {
+  content: "\2715"; /* x */
+}
+
+.status--complete {
+  background: #e2e9fb;
+  color: #1c3a8a; /* 8:1 */
+}
+.status--complete::before {
+  content: "\25CF"; /* filled circle */
+}
+
+.status--unknown {
+  background: #eceff4;
+  color: #3d465a; /* 8:1 */
+  border-style: dashed;
+}
+.status--unknown::before {
+  content: "?";
+}
+
+/* Priority chip: solid fill for high, outlined for others, with arrows */
+.priority-badge--high {
+  background: #8c1d18;
+  color: #ffffff; /* 8.6:1 */
+  border-color: #8c1d18;
+}
+.priority-badge--high::before {
+  content: "\25B2\25B2"; /* double up */
+  font-size: 0.7em;
+}
+
+.priority-badge--medium {
+  background: #ffffff;
+  color: #7a4300; /* 7.5:1 */
+  border-color: #a35a00;
+}
+.priority-badge--medium::before {
+  content: "\25B2"; /* single up */
+  font-size: 0.7em;
+}
+
+.priority-badge--low {
+  background: #ffffff;
+  color: #1f5a2e; /* 7.9:1 */
+  border-color: #2f6b3c;
+  border-style: dashed;
+}
+.priority-badge--low::before {
+  content: "\25BC"; /* down */
+  font-size: 0.7em;
+}
+
+.priority-badge--unknown {
+  background: #ffffff;
+  color: #3d465a;
+  border-color: #6b7488;
+  border-style: dotted;
+}
+.priority-badge--unknown::before {
+  content: "\2013"; /* dash */
+}
+
+/* ---------- Focus ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+body > header :focus-visible,
+.dashboard__header :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---------- Wide screens ---------- */
+
+@media (min-width: 1100px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .project-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Print / forced colours ---------- */
+
+@media (forced-colors: active) {
+  .status-badge,
+  .priority-badge,
+  .project-card {
+    border: 2px solid CanvasText;
+  }
+}
